@@ -19,4 +19,8 @@ public class Movie {
     private  String releaseYear;
     private  int rating;
 
+    @ManyToOne
+    @JoinColumn(name = "genre_id")
+    private Genre genre;
+
 }
