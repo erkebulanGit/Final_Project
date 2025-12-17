@@ -8,8 +8,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class MovieDto {
-    private  Long id;
-    private  String title;
-    private  String releaseYear;
-    private  int rating;
+    private Long id;
+    private String title;
+    private String releaseYear;
+    private int rating;
+    private GenreDto genre;
 }
