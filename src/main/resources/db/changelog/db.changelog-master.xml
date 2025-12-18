@@ -7,5 +7,6 @@
 
     <include file="db/changelog/changes/001-create-genre-and-movie.xml"/>
     <include file="db/changelog/changes/002-insert-test-data.xml"/>
+    <include file="db/changelog/changes/003-create-user-and-permission.xml"/>
 
 </databaseChangeLog>

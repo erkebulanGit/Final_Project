@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <changeSet id="1-create-user-table" author="erkebulan">
+        <createTable tableName="t_user">
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="login" type="VARCHAR(255)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="password" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2-create-permission-table" author="erkebulan">
+        <createTable tableName="t_permission">
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3-create-user-permission-table" author="erkebulan">
+        <createTable tableName="t_user_permissions">
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="permission_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+                tableName="t_user_permissions"
+                columnNames="user_id, permission_id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="t_user_permissions"
+                baseColumnNames="user_id"
+                referencedTableName="t_user"
+                referencedColumnNames="id"
+                constraintName="fk_user_permission_user"/>
+
+        <addForeignKeyConstraint
+                baseTableName="t_user_permissions"
+                baseColumnNames="permission_id"
+                referencedTableName="t_permission"
+                referencedColumnNames="id"
+                constraintName="fk_user_permission_permission"/>
+    </changeSet>
+
+    <changeSet id="4-insert-permissions" author="erkebulan">
+        <insert tableName="t_permission">
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="ROLE_USER"/>
+        </insert>
+
+        <insert tableName="t_permission">
+            <column name="id" valueNumeric="2"/>
+            <column name="name" value="ROLE_ADMIN"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="5-insert-user" author="erkebulan">
+        <insert tableName="t_user">
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="Admin User"/>
+            <column name="login" value="admin"/>
+            <column name="password"
+                    value="$2a$12$Lk/r9/1SW1xz/49TZv7Pv.ulD1Ex5Cf0Sl40lnwDvoXpx2uLqpB0O"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="6-insert-user-permissions" author="erkebulan">
+        <insert tableName="t_user_permissions">
+            <column name="user_id" valueNumeric="1"/>
+            <column name="permission_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="t_user_permissions">
+            <column name="user_id" valueNumeric="1"/>
+            <column name="permission_id" valueNumeric="2"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
