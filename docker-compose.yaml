@@ -1,0 +1,28 @@
+version: '3.1'
+
+services:
+  backend-service:
+    image: 'my-final-project-iso'
+    container_name: 'final-container'
+    depends_on:
+      - database-service
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://database-service:5432/postgres
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=none
+      - SPRING_JPA_SHOW_SQL=true
+    ports:
+      - 9999:5555
+
+  database-service:
+    image: 'postgres'
+    container_name: 'database-container'
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    ports:
+      - 2345:5432
+
+
